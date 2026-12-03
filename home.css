@@ -1006,3 +1006,35 @@
   .hm-game { content-visibility: auto; contain-intrinsic-size: auto 1250px; }
   .hm-contact { content-visibility: auto; contain-intrinsic-size: auto 720px; }
 }
+
+/* ==========================================================================
+   트랙온 무대: .hm-app 문법 그대로 (글 왼쪽 + 갤러리 오른쪽). 색은 사이트 기본 파란색,
+   배경은 장부 눈금. 갤러리는 휴대폰 대신 창 모양 틀(.win, style.css)에 데스크톱 화면을 담는다.
+   ========================================================================== */
+.hm-app--track {
+  --hm-btn: var(--color-primary);
+  --hm-on: var(--color-on-primary);
+  background-image:
+    radial-gradient(50rem 34rem at 86% 46%, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--color-primary-soft), color-mix(in srgb, var(--color-primary-soft) 55%, var(--color-bg)));
+}
+.hm-app--track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(color-mix(in srgb, var(--card-accent) 13%, transparent) 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, color-mix(in srgb, var(--card-accent) 13%, transparent) 1px, transparent 1px) 0 0 / 28px 100%;
+  -webkit-mask-image: radial-gradient(60% 90% at 78% 50%, #000, transparent 75%);
+  mask-image: radial-gradient(60% 90% at 78% 50%, #000, transparent 75%);
+}
+.hm-app .btn--ext::after { content: "\2197"; margin-left: var(--space-2); }
+.hm-gal--track::before { border-radius: 2.5em; width: 30em; height: 20em; top: 14%; }
+.hm-shot--track .win { width: 20rem; }
+@media (min-width: 48em) { .hm-shot--track .win { width: 26rem; } }
+@media (min-width: 64em) { .hm-shot--track .win { width: 30rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hm-shot .win { transition: transform 250ms var(--ease); }
+  @media (hover: hover) { .hm-shot:hover .win { transform: translateY(-6px); } }
+}

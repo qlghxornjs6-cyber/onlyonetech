@@ -46,6 +46,12 @@
     <rect x="1.5" y="11" width="3" height="10" rx="1.2" fill="currentColor"/>
     <rect x="27.5" y="11" width="3" height="10" rx="1.2" fill="currentColor"/>
   </symbol>
+  <symbol id="i-chart" viewBox="0 0 32 32">
+    <rect x="4" y="18" width="5" height="10" rx="1.4" fill="currentColor"/>
+    <rect x="11" y="12" width="5" height="16" rx="1.4" fill="currentColor"/>
+    <rect x="18" y="15" width="5" height="13" rx="1.4" fill="currentColor"/>
+    <rect x="25" y="6" width="5" height="22" rx="1.4" fill="currentColor"/>
+  </symbol>
 </svg>
 
 <header class="site-header">
@@ -171,7 +177,7 @@
       <div class="hm-apps__head">
         <p class="hm-eyebrow" aria-hidden="true">01 / Apps</p>
         <h2 id="apps-title" class="hm-h2">앱 소개</h2>
-        <p class="hm-lead">토스 앱 안의 미니앱으로 이용할 수 있는 두 가지 앱입니다. 앱마다 사용방법을 화면과 함께 안내합니다.</p>
+        <p class="hm-lead">토스 앱 안의 미니앱으로 이용할 수 있는 앱 두 가지와, 회사 업무용 웹 서비스 트랙온을 소개합니다.</p>
       </div>
     </div>
 
@@ -338,13 +344,88 @@
       </div>
     </article>
 
-    <!-- 웹 게임: 세 번째 앱 무대 (진녹색 책상 + 붉은 결재 도장). 갤러리는 위 앱 섹션과 같은 .hm-gal 문법 -->
+    <!-- 트랙온: 회사 업무용 웹 서비스 (화면은 데모 데이터로 찍은 것. 회사명·금액은 예시) -->
+    <article class="hm-app hm-app--track accent--track" aria-labelledby="app-track">
+      <svg class="hm-app__deco" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg>
+      <div class="hm-app__inner">
+        <div class="hm-app__copy">
+          <div class="hm-app__id">
+            <span class="hm-app__num" aria-hidden="true">03</span>
+            <img class="hm-app__icon" src="img/icon-trackon.webp" width="192" height="192" alt="" loading="lazy" decoding="async">
+          </div>
+          <p class="hm-app__tagline">회사 업무용 웹 서비스 · 구독</p>
+          <h3 id="app-track" class="hm-app__title">트랙온</h3>
+          <p class="hm-app__desc">발주부터 생산, 납품, 대금까지 건별 진행 상태를 한 표에서 보고, 일정과 재무까지 한곳에서 관리하는 구독형 웹 서비스입니다. 회사 단위로 가입해 직원과 같은 화면을 함께 보고, 처음 14일은 무료로 체험합니다.</p>
+          <ul class="chip-list" role="list" aria-label="트랙온 주요 기능">
+            <li class="chip">납품·프로젝트 현황</li>
+            <li class="chip">대시보드</li>
+            <li class="chip">일정 관리</li>
+            <li class="chip">재무 관리</li>
+          </ul>
+          <div class="hm-app__actions">
+            <a class="btn btn--primary btn--ext" href="https://trackon-onlyone.web.app/" target="_blank" rel="noopener" aria-label="트랙온 시작하기 (새 창)">트랙온 시작하기</a>
+            <a class="btn btn--ghost" href="trackon.html" aria-label="트랙온 소개와 요금 보기">소개와 요금 보기</a>
+          </div>
+          <div class="hm-app__foot">
+            <span class="badge badge--status"><span class="badge__dot" aria-hidden="true"></span>웹 브라우저에서 이용 가능</span>
+            <a class="hm-app__link" href="refund.html" aria-label="트랙온 환불정책">환불정책</a>
+            <a class="hm-app__link" href="privacy-trackon.html" aria-label="트랙온 개인정보 처리방침">개인정보처리방침</a>
+          </div>
+        </div>
+
+        <div class="hm-gal hm-gal--track">
+          <div class="hm-gal__bar">
+            <p class="hm-gal__hint" aria-hidden="true">옆으로 넘겨 화면을 보세요 · 회사명과 금액은 예시입니다</p>
+            <div class="hm-gal__nav" data-hm-nav hidden>
+              <button type="button" class="hm-gal__btn" data-hm-dir="-1" aria-controls="gal-track" aria-label="트랙온 이전 화면"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6"/></svg></button>
+              <button type="button" class="hm-gal__btn" data-hm-dir="1" aria-controls="gal-track" aria-label="트랙온 다음 화면"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="hm-gal__scroll" id="gal-track" role="region" aria-label="트랙온 화면 갤러리, 좌우로 스크롤. 화면의 회사명과 금액은 예시입니다" tabindex="0">
+            <ul class="hm-gal__track" role="list">
+              <li class="hm-shot hm-shot--track">
+                <figure>
+                  <div class="win"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/trackon-list.webp" srcset="img/trackon-list.webp 800w, img/trackon-list-lg.webp 1280w" sizes="(min-width: 64em) 480px, (min-width: 48em) 416px, 320px" width="800" height="500" loading="lazy" decoding="async" alt="트랙온 납품 현황 화면. 위에 전체 발주 10, 진행 중 7, 납품 임박 2, 납품 지연 1 같은 요약 카드가 있고, 그 아래에 납품 지연·임박 알림과 프로젝트 표가 보입니다."></div>
+                  <figcaption><span class="hm-shot__n" aria-hidden="true">1</span>납품 현황</figcaption>
+                </figure>
+              </li>
+              <li class="hm-shot hm-shot--track">
+                <figure>
+                  <div class="win"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/trackon-table.webp" srcset="img/trackon-table.webp 800w, img/trackon-table-lg.webp 1280w" sizes="(min-width: 64em) 480px, (min-width: 48em) 416px, 320px" width="800" height="500" loading="lazy" decoding="async" alt="트랙온 프로젝트 목록 화면. 담당자, 업체명, 프로젝트명, 진행 상태, 발주일, 납품예정일, 남은 날짜, 금액이 한 표에 줄마다 나옵니다."></div>
+                  <figcaption><span class="hm-shot__n" aria-hidden="true">2</span>프로젝트 목록</figcaption>
+                </figure>
+              </li>
+              <li class="hm-shot hm-shot--track">
+                <figure>
+                  <div class="win"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/trackon-dashboard.webp" srcset="img/trackon-dashboard.webp 800w, img/trackon-dashboard-lg.webp 1280w" sizes="(min-width: 64em) 480px, (min-width: 48em) 416px, 320px" width="800" height="500" loading="lazy" decoding="async" alt="트랙온 대시보드 화면. 진행 중 발주, 이번 달 납품 예정, 납기 지연, 결제 대기 금액, 올해 수주 금액 카드와 납기 임박·지연 목록, 이번 주 일정이 보입니다."></div>
+                  <figcaption><span class="hm-shot__n" aria-hidden="true">3</span>대시보드</figcaption>
+                </figure>
+              </li>
+              <li class="hm-shot hm-shot--track">
+                <figure>
+                  <div class="win"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/trackon-schedule.webp" srcset="img/trackon-schedule.webp 800w, img/trackon-schedule-lg.webp 1280w" sizes="(min-width: 64em) 480px, (min-width: 48em) 416px, 320px" width="800" height="500" loading="lazy" decoding="async" alt="트랙온 일정 관리 화면. 한 달 달력에 회의, 출장, 납품, 검교정 일정과 납품예정일이 색으로 구분되어 있습니다."></div>
+                  <figcaption><span class="hm-shot__n" aria-hidden="true">4</span>일정 관리</figcaption>
+                </figure>
+              </li>
+              <li class="hm-shot hm-shot--track">
+                <figure>
+                  <div class="win"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/trackon-finance.webp" srcset="img/trackon-finance.webp 800w, img/trackon-finance-lg.webp 1280w" sizes="(min-width: 64em) 480px, (min-width: 48em) 416px, 320px" width="800" height="500" loading="lazy" decoding="async" alt="트랙온 재무 화면의 자금 대시보드. 수입, 지출, 신용카드 사용액, 자금 잔액과 미수금·미지급금 정산 현황이 보입니다."></div>
+                  <figcaption><span class="hm-shot__n" aria-hidden="true">5</span>재무 관리</figcaption>
+                </figure>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 웹 게임: 네 번째 앱 무대 (진녹색 책상 + 붉은 결재 도장). 갤러리는 위 앱 섹션과 같은 .hm-gal 문법 -->
     <article id="game" class="hm-game" aria-labelledby="app-game">
       <svg class="hm-game__deco" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect x="5" y="5" width="110" height="110" rx="9"/><rect x="13" y="13" width="94" height="94" rx="4"/><text x="60" y="80" text-anchor="middle">결재</text></svg>
       <div class="hm-game__inner">
         <div class="hm-game__copy">
           <div class="hm-game__id">
-            <span class="hm-game__num" aria-hidden="true">03</span>
+            <span class="hm-game__num" aria-hidden="true">04</span>
             <span class="hm-game__seal" aria-hidden="true">결재<br>요청</span>
           </div>
           <p class="hm-game__tagline">웹 게임도 만들어요</p>
