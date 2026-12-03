@@ -2435,3 +2435,55 @@ html:has(.jump-bar) { --header-h: 3.75rem; }
   .accent--game #notice { content-visibility: auto; contain-intrinsic-size: auto 430px; }
   .accent--game #more { content-visibility: auto; contain-intrinsic-size: auto 790px; }
 }
+
+/* ==========================================================================
+   8. 트랙온: 사이트 기본 파란색을 쓰는 앱 색 + 데스크톱 화면 틀 + 소개 페이지 화면 모음
+   ========================================================================== */
+.accent--track {
+  --card-soft: var(--color-primary-soft);
+  --card-text: var(--color-primary-text);
+  --card-accent: var(--color-primary);
+}
+
+/* 데스크톱 화면 사진을 담는 창 모양 틀 (홈의 트랙온 갤러리, trackon.html) */
+.win {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: 0 20px 36px -24px rgb(15 23 42 / 0.55);
+  color: inherit;
+  text-decoration: none;
+}
+.win__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.625rem;
+  padding-inline: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+}
+.win__bar i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-border-strong); opacity: 0.55; }
+.win img { display: block; width: 100%; height: auto; }
+a.win:focus-visible { outline-offset: 3px; }
+
+.doc-shots__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.doc-shots__grid figure { margin: 0; }
+.doc-shots__grid figcaption { margin-top: var(--space-2); font-size: var(--fs-sm); font-weight: var(--fw-bold); }
+@media (min-width: 40em) {
+  .doc-shots__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doc-shots__grid li:first-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a.win { transition: transform 250ms var(--ease); }
+  @media (hover: hover) { a.win:hover { transform: translateY(-4px); } }
+}
