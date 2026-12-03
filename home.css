@@ -17,6 +17,7 @@
   --hm-fit-on: #ffffff;
   --hm-fit-glow: rgb(40 190 170 / 0.3);
   --hm-lime: #a6d80c;
+  --hm-tile-shade: 68%; /* launch tiles: how much of the tile color tints its drop shadow */
   --hm-phone-body: #15161b;
   --hm-phone-ring: #4a4d59;
   --hm-phone-shadow: rgb(40 28 10 / 0.5);
@@ -39,6 +40,7 @@
     --hm-fit-on: #04201c;
     --hm-fit-glow: rgb(70 196 177 / 0.2);
     --hm-lime: #c4f24a;
+    --hm-tile-shade: 0%;
     --hm-phone-ring: #5b5f6e;
     --hm-phone-shadow: rgb(0 0 0 / 0.7);
     --hm-dots: rgb(165 175 194 / 0.28);
@@ -58,6 +60,7 @@
   --hm-fit-on: #04201c;
   --hm-fit-glow: rgb(70 196 177 / 0.2);
   --hm-lime: #c4f24a;
+  --hm-tile-shade: 0%;
   --hm-phone-ring: #5b5f6e;
   --hm-phone-shadow: rgb(0 0 0 / 0.7);
   --hm-dots: rgb(165 175 194 / 0.28);
@@ -187,67 +190,117 @@
   color: var(--color-text-muted);
 }
 
-/* launch tiles: one per product, each in its own color (2 x 2 from 30em up) */
+/* launch tiles: one per product, each in its own color (2 x 2 from 36em up).
+   One build for all four so they read as a set: a tonal gradient inside one hue, the
+   product motif pressed into the right edge, the app icon on a white-ringed plate, and a
+   round "go" chip in the tile's accent. The tile colors are the same in light and dark
+   mode (like the game stage), so the set never splits into pastel and dark tiles. */
 .hm-launch { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: var(--space-3); max-width: 38rem; margin: 0; padding: 0; list-style: none; }
 .hm-launch > li { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 @media (min-width: 36em) { .hm-launch { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .hm-launch__btn {
-  --b: var(--hm-today-btn);
-  --o: var(--hm-today-on);
+  /* 오늘뭐하개: burnt orange, paw */
+  --b1: #b34e09; /* tile, light end (top left) */
+  --b2: #983d05; /* tile, deep end (bottom right) */
+  --o: #ffffff;  /* ink */
+  --o2: #fff0e0; /* quiet ink: the category line (still 4.5:1 on the light end) */
+  --m: #7a2f03;  /* motif pressed into the tile */
+  --a: #ffe2bf;  /* go chip */
+  --ao: #7a2f03; /* arrow on the chip */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: 5.25rem;
+  min-height: 5.5rem;
   padding: 0.625rem 0.875rem 0.625rem 0.75rem;
-  border: 1px solid transparent;
+  border: 1px solid transparent; /* keeps an edge in forced-colors mode */
   border-radius: 1.25rem;
-  background: var(--b);
+  background: linear-gradient(135deg, var(--b1), var(--b2)) border-box;
   color: var(--o);
   text-decoration: none;
-  box-shadow: 0 14px 26px -14px color-mix(in srgb, var(--b) 85%, transparent), 0 2px 4px rgb(0 0 0 / 0.12);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.26),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 16px 24px -16px color-mix(in srgb, var(--b2) var(--hm-tile-shade), #000),
+    0 2px 4px rgb(0 0 0 / 0.14);
 }
-.hm-launch__btn--fit { --b: var(--hm-fit-btn); --o: var(--hm-fit-on); }
-.hm-launch__btn--track { --b: var(--color-primary); --o: var(--color-on-primary); }
-/* the approval game keeps its dark-green desk and red stamp in light and dark mode */
-.hm-launch__btn--game { --b: #153c35; --o: #f4f3e9; border-color: rgb(220 241 227 / 0.22); }
-.hm-launch__btn--game:focus-visible { outline-color: #ffd29d; }
-@media (hover: hover) { .hm-launch__btn:hover { color: var(--o); filter: brightness(1.08); } }
+/* 운동 플래너: teal, lime chip, dumbbell */
+.hm-launch__btn--fit { --b1: #0e786e; --b2: #095c55; --o2: #dcf5ef; --m: #05453f; --a: #c8f04f; --ao: #07413c; }
+/* 트랙온: the site blue, bar chart */
+.hm-launch__btn--track { --b1: #2a5ddf; --b2: #1a41b0; --o2: #e1eaff; --m: #112e88; --a: #ffffff; --ao: #1a41b0; }
+/* 결재 게임: dark-green desk, salmon-red stamp */
+.hm-launch__btn--game { --b1: #1e5247; --b2: #10302a; --o: #f4f3e9; --o2: #c9dcd2; --m: #ff9a8e; --a: #ff9a8e; --ao: #3a0d0a; }
+@media (hover: hover) {
+  .hm-launch__btn:hover {
+    color: var(--o);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.34),
+      inset 0 0 0 1px rgb(255 255 255 / 0.26),
+      0 20px 26px -16px color-mix(in srgb, var(--b2) var(--hm-tile-shade), #000),
+      0 3px 6px rgb(0 0 0 / 0.18);
+  }
+  .hm-launch__btn:hover em { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+}
+/* motif: tone on tone, cropped by the tile's bottom right corner, always behind the content */
+.hm-launch__deco {
+  position: absolute;
+  z-index: -1;
+  right: -0.5rem;
+  bottom: -1.75rem;
+  width: 6rem;
+  height: 6rem;
+  color: var(--m);
+  fill: currentColor;
+  opacity: 0.5;
+  rotate: -14deg;
+  pointer-events: none;
+}
+.hm-launch__btn--fit .hm-launch__deco { right: -0.875rem; bottom: -0.875rem; rotate: -28deg; } /* whole dumbbell, tilted */
+.hm-launch__btn--track .hm-launch__deco { right: 0.125rem; bottom: -0.5625rem; width: 4.5rem; height: 4.5rem; rotate: none; } /* bars stand on the bottom edge */
+.hm-launch__deco--seal { right: -1.125rem; bottom: -1.625rem; width: 5.25rem; height: 5.25rem; fill: none; stroke: currentColor; stroke-width: 3; opacity: 0.15; rotate: -12deg; }
+.hm-launch__deco--seal text { fill: currentColor; stroke: none; font-size: 50px; font-weight: 700; }
+/* icon plate: the three app icons and the game's stamp share one size, corner and ring */
 .hm-launch__btn img,
 .hm-launch__stamp {
   flex: none;
   width: 3.25rem;
   height: 3.25rem;
-}
-.hm-launch__btn img {
-  border-radius: 22%;
+  border-radius: 24%;
   background: #fff;
-  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.55);
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.92), 0 8px 14px -8px rgb(0 0 0 / 0.6);
 }
-.hm-launch__stamp {
-  display: grid;
-  place-items: center;
-  border: 3px double #ff9a8e;
-  border-radius: 6px;
-  background: #0e2e28;
-  color: #ff9a8e;
-  font-size: var(--fs-md);
-  font-weight: var(--fw-bold);
-  line-height: 1;
-  rotate: -6deg;
-}
+/* game icon: an approval sheet (cream paper, two ruled lines) with the red double-border stamp on it */
+.hm-launch__stamp { background: #f8f1de; }
+.hm-launch__stamp path { fill: none; stroke: #d5c9a9; stroke-width: 2.5; stroke-linecap: round; }
+.hm-launch__stamp rect { fill: none; stroke: #cb342a; stroke-width: 3.5; }
+.hm-launch__stamp rect + rect { stroke-width: 1.25; }
+.hm-launch__stamp text { fill: #cb342a; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
 .hm-launch__txt { display: grid; flex: 1 1 auto; min-width: 0; line-height: 1.3; }
-.hm-launch__txt small { font-size: var(--fs-xs); font-weight: var(--fw-medium); opacity: 0.9; }
-.hm-launch__txt strong { font-size: 1.0625rem; font-weight: var(--fw-bold); letter-spacing: -0.02em; word-break: keep-all; text-wrap: balance; }
-.hm-launch__txt em { margin-top: 0.125rem; font-size: var(--fs-xs); font-style: normal; font-weight: var(--fw-bold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.hm-launch__txt small { font-size: var(--fs-xs); font-weight: var(--fw-medium); color: var(--o2); }
+.hm-launch__txt strong { font-size: 1.0625rem; font-weight: var(--fw-bold); line-height: 1.25; letter-spacing: -0.02em; word-break: keep-all; text-wrap: balance; }
+.hm-launch__txt em { margin-top: 0.1875rem; font-size: var(--fs-xs); font-style: normal; font-weight: var(--fw-bold); }
+/* go chip: the svg itself is the round chip (padding shrinks the arrow inside it) */
 .hm-launch__arrow {
   flex: none;
-  width: 1.5rem;
-  height: 1.5rem;
+  box-sizing: border-box;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0.3125rem;
+  border-radius: 50%;
+  background: var(--a);
   fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
+  stroke: var(--ao);
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
+  box-shadow: 0 5px 9px -5px rgb(0 0 0 / 0.55);
+}
+@media (forced-colors: active) {
+  .hm-launch__btn { border-color: CanvasText; }
+  .hm-launch__arrow { stroke: currentColor; }
+  .hm-launch__deco { display: none; }
 }
 .hm-hero__more { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
 .hm-btn-ico { width: 1.125rem; height: 1.125rem; margin-left: var(--space-2); fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -336,10 +389,10 @@
   .hm-hero__stage { grid-area: stage; align-self: center; max-width: none; margin-inline: 0; }
   .hm-hero__actions { grid-area: actions; align-self: start; }
 }
-/* narrow two-column hero: tighter tiles so the longest name still fits */
-@media (min-width: 64em) and (max-width: 74.99em) {
-  .hm-launch__btn { gap: var(--space-2); padding-inline: 0.625rem 0.75rem; }
-  .hm-launch__btn img, .hm-launch__stamp { width: 3rem; height: 3rem; }
+/* two-column hero: the tiles are about 15rem wide from here up, so tighten the gaps a little
+   (the longest unbreakable piece of the game name, "부탁드립니다!", has to fit); icon size stays */
+@media (min-width: 64em) {
+  .hm-launch__btn { gap: 0.625rem; padding-inline: 0.625rem 0.75rem; }
 }
 @media (min-width: 75em) {
   .hm-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -758,10 +811,16 @@
   .hm-float--b { animation: hm-bob 7s -2s ease-in-out infinite; }
   .hm-float--c { animation: hm-bob 6.5s -4s ease-in-out infinite; }
   .hm-float--d { animation: hm-bob 7.5s -1s ease-in-out infinite; }
-  .hm-launch__btn, .hm-gal__btn { transition: transform var(--dur) var(--ease), filter var(--dur) var(--ease), background-color var(--dur) var(--ease); }
-  @media (hover: hover) { .hm-launch__btn:hover { transform: translateY(-2px); } }
-  .hm-launch__arrow { transition: transform var(--dur) var(--ease); }
-  @media (hover: hover) { .hm-launch__btn:hover .hm-launch__arrow { transform: translate(2px, -2px); } }
+  .hm-gal__btn { transition: transform var(--dur) var(--ease), filter var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+  .hm-launch__btn { transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+  .hm-launch__arrow path, .hm-launch__deco { transition: transform 200ms var(--ease); }
+  @media (hover: hover) {
+    .hm-launch__btn:hover { transform: translateY(-2px); }
+    .hm-launch__btn:hover .hm-launch__arrow path { transform: translateX(2px); } /* stays on the page: arrow moves right */
+    .hm-launch__btn[target="_blank"]:hover .hm-launch__arrow path { transform: translate(1.5px, -1.5px); } /* opens Toss: arrow moves out */
+    .hm-launch__btn:hover .hm-launch__deco { transform: scale(1.06); }
+  }
+  .hm-launch__btn:active { transform: translateY(0) scale(0.985); }
   .hm-shot .hm-phone { transition: transform 250ms var(--ease); }
   @media (hover: hover) { .hm-shot:hover .hm-phone { transform: translateY(-6px); } }
   .hm-app__icon { transition: rotate 250ms var(--ease); }
