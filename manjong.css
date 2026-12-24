@@ -28,6 +28,8 @@
 .mj-keys > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: center; gap: 1rem; min-height: 3.25rem; border-top: 1px solid rgb(236 224 204 / 0.16); }
 .mj-keys dd { margin: 0; }
 .mj kbd { display: inline-grid; place-items: center; min-width: 2.25rem; height: 2.25rem; padding-inline: 0.5rem; border: 1px solid #5d5347; border-bottom-width: 3px; border-radius: 5px; background: #1a1714; color: var(--room-ink); font: var(--fw-medium) 0.875rem / 1 var(--font-sans); }
+.mj-h--sub { margin-top: 3rem; font-size: var(--fs-lg); letter-spacing: -0.02em; }
+.mj-h--sub + .mj-keys { margin-top: 1rem; }
 .mj-notes { display: grid; gap: 1.5rem; margin-top: 2rem; list-style: none; line-height: 1.75; }
 .mj-notes strong { display: block; color: var(--room-ink); }
 .mj-notes li { color: var(--room-soft); }
