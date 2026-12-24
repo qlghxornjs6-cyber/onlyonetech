@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만종: 재가 내리는 나라</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #09090c; overflow: hidden; }
+  #stage { position: fixed; inset: 0; user-select: none; }
+  #stage > * { position: absolute; }
+  #game { image-rendering: pixelated; outline: none; }
+  /* Between the picture and the interface: closes when a map is left, opens in the next one. */
+  #fade { background: #09090c; opacity: 0; pointer-events: none; transition: opacity .3s steps(7); }
+  #fade.on { opacity: 1; }
+  #boot { inset: 0; display: grid; place-content: center; justify-items: center; background: #09090c; }
+  #boot div { width: 180px; height: 3px; background: #1e1c20; }
+  #boot p { margin: 0; color: #8a8480; opacity: 0; transition: opacity .3s steps(4); }
+  #bootbar { width: 100% !important; background: #8a8480 !important; transform: scaleX(0); transform-origin: left; }
+</style>
+  <script type="module" crossorigin src="/play/manjong/bundle/main-CZZARvTt.js"></script>
+  <link rel="stylesheet" crossorigin href="/play/manjong/bundle/main-9XYuJwMy.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+  <div id="fade"></div>
+  <div id="ui"></div>
+  <div id="boot"><div><div id="bootbar"></div></div></div>
+</div>
+</body>
+</html>
