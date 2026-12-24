@@ -31,21 +31,37 @@
     nav.hidden = false; sync();
   });
 
+  // The film runs by itself on every device, silent and again and again, also where movement is switched off. Only its button stops it.
   var reel = document.querySelector('[data-reel]'), stop = document.querySelector('[data-reel-stop]');
   if (!reel || !stop) return;
-  var halted = still;
+  var halted = false, near = !('IntersectionObserver' in window);
   function show() {
     var on = !reel.paused;
     stop.setAttribute('data-on', String(on));
     stop.setAttribute('aria-label', on ? '영상 멈추기' : '영상 재생');
   }
-  function play() { var p = reel.play(); if (p) p.catch(show); }
+  function play() {
+    if (halted || !near || !reel.paused) return;
+    // Some browsers go by the property and not by what is written in the page: only a silent film may start alone.
+    reel.muted = true;
+    var p = reel.play();
+    if (p) p.catch(show);
+  }
   reel.addEventListener('play', show);
   reel.addEventListener('pause', show);
-  stop.addEventListener('click', function () { halted = !reel.paused; if (halted) reel.pause(); else play(); });
+  reel.addEventListener('canplay', play);
+  stop.addEventListener('click', function () { halted = !reel.paused; if (halted) reel.pause(); else { near = true; play(); } });
   stop.hidden = false; show();
-  // Nothing is fetched and nothing plays before the film comes into view.
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (seen) {
-    if (!seen[0].isIntersecting) reel.pause(); else if (!halted) play();
-  }, { threshold: 0.2 }).observe(reel);
+  // A phone that saves power refuses until it is touched, and a tab that comes back may have been stopped behind our back.
+  ['pointerdown', 'touchend', 'keydown', 'scroll'].forEach(function (what) {
+    window.addEventListener(what, function (e) { if (!(e.target instanceof Node && stop.contains(e.target))) play(); }, { passive: true });
+  });
+  window.addEventListener('pageshow', play);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
+  // It is fetched and started one screen ahead: whoever arrives finds it running.
+  if (near) play();
+  else new IntersectionObserver(function (seen) {
+    near = seen[seen.length - 1].isIntersecting;
+    if (near) play(); else reel.pause();
+  }, { rootMargin: '100% 0px' }).observe(reel);
 })();
