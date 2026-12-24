@@ -1,0 +1,104 @@
+/* ==========================================================================
+   The inner pages, in step with the front page: plain grounds, one width, and
+   on every product page the colour of that product's room.
+   Loaded last on the guides, the approval game, TrackOn and the policy pages.
+   ========================================================================== */
+:root { --container: 84rem; --gutter: clamp(1.25rem, 0.25rem + 4vw, 4rem); --radius-xl: 16px; --radius-lg: 12px; --shadow-md: none; }
+
+/* ---------- the head of a product page ---------- */
+.og-page { --room: #ffd3a1; --room-ink: #2b1408; --room-soft: #7a3a0c; --btn: #7f3507; --btn-ink: #fff; }
+.wg-page { --room: #0c0e08; --room-ink: #f3f7e4; --room-soft: #a9b38c; --btn: #d4ff3a; --btn-ink: #12160a; --wg-ink: #0c0e08; --wg-ink-2: #0c0e08; --wg-lime: #d4ff3a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .og-page { --room: #3b1d0c; --room-ink: #ffe9d2; --room-soft: #f0b27c; --btn: #ffb566; --btn-ink: #2b1408; } }
+:root[data-theme="dark"] .og-page { --room: #3b1d0c; --room-ink: #ffe9d2; --room-soft: #f0b27c; --btn: #ffb566; --btn-ink: #2b1408; }
+
+:is(.og-page, .wg-page) .guide-hero { padding-block: 1rem clamp(3rem, 2rem + 4vw, 6rem); background: var(--room); color: var(--room-ink); }
+:is(.og-page, .wg-page) .guide-hero::before { content: none; }
+:is(.og-page, .wg-page) .guide-hero :is(.crumbs, .crumbs a, .crumbs [aria-current="page"], .guide-hero__lead) { color: var(--room-ink); }
+:is(.og-page, .wg-page) .guide-hero :is(.guide-hero__note, .guide-facts dt) { color: var(--room-soft); }
+:is(.og-page, .wg-page) .guide-hero__grid { margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+:is(.og-page, .wg-page) .guide-hero__title { font-size: clamp(2.75rem, 1.5rem + 4.4vw, 5rem); line-height: 1.08; letter-spacing: -0.045em; color: var(--room-ink); }
+:is(.og-page, .wg-page) .guide-hero__eyebrow { padding: 0; border: 0; background: none; color: var(--room-soft); font-size: var(--fs-base); font-weight: var(--fw-medium); letter-spacing: 0; }
+:is(.og-page, .wg-page) .guide-hero .btn--primary { min-height: 3rem; border-radius: 8px; background: var(--btn); color: var(--btn-ink); box-shadow: none; }
+:is(.og-page, .wg-page) .guide-hero .badge { padding: 0; border: 0; background: none; box-shadow: none; color: var(--room-soft); font-size: var(--fs-base); font-weight: var(--fw-medium); }
+:is(.og-page, .wg-page) .guide-hero .badge__dot { display: none; }
+:is(.og-page, .wg-page) .guide-hero__badges { gap: 0 1.25rem; }
+:is(.og-page, .wg-page) .guide-hero__side { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+:is(.og-page, .wg-page) .guide-hero__side::before, :is(.og-page, .wg-page) .guide-hero__side::after { content: none; }
+:is(.og-page, .wg-page) .guide-hero__side-title { font-family: inherit; margin-bottom: 1rem; color: var(--room-ink); font-size: var(--fs-lg); letter-spacing: 0; }
+:is(.og-page, .wg-page) .guide-hero__side-title::after { content: none; }
+:is(.og-page, .wg-page) .guide-facts { padding: 0; border: 0; border-top: 2px solid var(--room-ink); border-radius: 0; background: none; box-shadow: none; }
+:is(.og-page, .wg-page) .guide-facts .info-list__row { padding-block: 0.875rem; padding-inline: 0; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--room-ink) 22%, transparent); }
+:is(.og-page, .wg-page) .guide-facts :is(dd, dd a), .wg-page .guide-facts .info-list__row:last-child dd { color: var(--room-ink); }
+:is(.og-page, .wg-page) .guide-hero .app-icon { border: 0; box-shadow: none; transform: none; }
+.og-hero__ring, .og-hero__sticker, .og-hero__tabs, .og-eyebrow-paw, .og-hero__trail { display: none !important; }
+.og-hl { padding: 0; background: none; }
+.wg-stage { margin: 0; padding: 0; border: 0; border-radius: 0; overflow: visible; background: none; box-shadow: none; }
+.wg-stage::before, .wg-stage::after { content: none; }
+.wg-stage > .wg-stage__deco { display: none; }
+.wg-hl { color: inherit; }
+.wg-stats strong { font-family: inherit; font-size: clamp(2.5rem, 1.5rem + 3vw, 4rem); line-height: 1.05; }
+.wg-stats li { padding: 0; border: 0; }
+.wg-stats { gap: 1rem 2.5rem; }
+
+/* ---------- sections ---------- */
+:is(.og-page, .wg-page) .section__title::after, .og-page .section__head::after { content: none; }
+:is(.og-page, .wg-page) .section__title, .game-section__title { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem); letter-spacing: -0.035em; line-height: 1.2; }
+.og-page :is(#steps, #tips, .section), .wg-page :is(#steps, .section) { background: none; }
+.og-page .section--alt { background: color-mix(in srgb, var(--room) 28%, var(--color-bg)); border-block: 0; }
+.wg-page .section--alt { background: var(--color-surface-2); border-block: 0; }
+.og-page .section { background-image: none; }
+.og-page .step__zoom, .wg-page .step__zoom { background-image: none !important; box-shadow: none; }
+.og-page .step__num { background: var(--tone-fill); box-shadow: 0 0 0 5px var(--color-bg); font-family: inherit; }
+.wg-page .step__num { box-shadow: none; }
+.step__kicker { display: none; }
+.og-page .feature::before, .og-page .tip::before, .wg-page .wg-feature::after, .wg-page .feature::after { content: none; }
+:is(.og-page, .wg-page) :is(.feature, .tip, .more-card, .faq__item, .wg-step__card) { box-shadow: none; }
+
+/* ---------- the approval game ---------- */
+.game-hero { background-image: none; padding-bottom: clamp(4rem, 2rem + 6vw, 7rem); }
+.game-kicker__line { display: none; }
+.game-kicker, .game-tags { font-size: var(--fs-base); letter-spacing: 0; }
+.game-hero__lead { font-size: var(--fs-md); line-height: 1.75; }
+.game-section { padding-block: clamp(3.5rem, 2rem + 5vw, 7rem); }
+.game-button { border: 0; border-radius: 8px; background: #c5302a; box-shadow: none; font-size: var(--fs-base); gap: 0.75rem; min-height: 3rem; }
+@media (hover: hover) { .game-button:hover { background: #a92620; } }
+
+/* ---------- documents ---------- */
+.doc__title { font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem); line-height: 1.15; letter-spacing: -0.04em; }
+
+/* ---------- the training room stays dark further down the page ---------- */
+.wg-page #features { background: var(--room); }
+.wg-page #features::before, .wg-page #features::after { content: none; }
+.wg-page .feature { background: #181b11; border-color: #2c3120; }
+.wg-page .wg-feature--wide { background: var(--wg-lime); border-color: var(--wg-lime); }
+.feature__icon, .wg-page .wg-feature--wide .feature__icon { border-radius: 8px; transform: none; box-shadow: none; }
+.wg-page .step__shot { background: color-mix(in srgb, var(--wg-lime) 34%, var(--color-surface)); box-shadow: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wg-page .step__shot { background: #1b2010; } }
+:root[data-theme="dark"] .wg-page .step__shot { background: #1b2010; }
+.wg-page .step__shot::before, .wg-page .step__shot::after { content: none; }
+.og-page .step__body { border-top-width: 1px; border-top-color: var(--color-border); box-shadow: none; }
+
+/* ---------- TrackOn: the office, with its first window ---------- */
+.tk-top { --room: #2456d8; --room-ink: #fff; --room-soft: #d3dfff; padding-block: 1rem clamp(3rem, 2rem + 4vw, 6rem); background: var(--room); color: var(--room-ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tk-top { --room: #16308a; --room-soft: #bccbf7; } }
+:root[data-theme="dark"] .tk-top { --room: #16308a; --room-soft: #bccbf7; }
+.tk-top :is(.crumbs, .crumbs a, .crumbs [aria-current="page"]) { color: var(--room-ink); }
+.tk-top__grid { display: grid; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+@media (min-width: 60em) { .tk-top__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } }
+.tk-top .app-icon { box-shadow: none; }
+.tk-top__title { margin-top: 1.25rem; font-size: clamp(2.75rem, 1.5rem + 4.4vw, 5rem); font-weight: var(--fw-bold); line-height: 1.08; letter-spacing: -0.045em; }
+.tk-top__title small { display: block; margin-top: 0.4em; font-size: 0.36em; font-weight: var(--fw-medium); letter-spacing: -0.01em; color: var(--room-soft); }
+.tk-top__lead { margin-top: 1.5rem; font-size: var(--fs-md); line-height: 1.75; }
+.tk-top__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.tk-top .btn { min-height: 3rem; border-radius: 8px; box-shadow: none; }
+.tk-top .btn--primary { background: #fff; color: #1a3fa6; }
+.tk-top .btn--ghost { border-color: currentColor; background: none; color: #fff; }
+@media (hover: hover) { .tk-top .btn--primary:hover { background: #dfe8ff; color: #1a3fa6; } .tk-top .btn--ghost:hover { background: rgb(255 255 255 / 0.14); color: #fff; } }
+.tk-top__meta { margin-top: 1rem; font-size: var(--fs-sm); color: var(--room-soft); }
+.tk-top__meta a { color: inherit; }
+.tk-top figure { margin: 0; }
+.tk-top .win { display: block; }
+.tk-top figcaption { margin-top: 0.75rem; font-size: var(--fs-sm); color: var(--room-soft); }
+.tk-top :focus-visible { outline-color: #fff; }
+.tk-page { padding-top: clamp(2.5rem, 5vw, 5rem); }
+.tk-page .doc__header { margin: 0; padding: 0; border: 0; }

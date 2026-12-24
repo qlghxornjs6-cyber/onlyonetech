@@ -20,7 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=20261203">
+<link rel="stylesheet" href="style.css?v=20261224">
+<link rel="stylesheet" href="rooms.css?v=20261224">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -64,6 +65,10 @@
         <span class="site-subnav__icon site-subnav__icon--game" aria-hidden="true">결</span>
         <span class="site-subnav__text"><span class="site-subnav__name">결재 게임</span><span class="site-subnav__desc">웹 게임 · 소개</span></span>
       </a></li>
+      <li><a class="site-subnav__link" href="manjong.html">
+        <img class="site-subnav__icon" src="img/manjong/icon.png" width="40" height="40" alt="" loading="lazy" decoding="async">
+        <span class="site-subnav__text"><span class="site-subnav__name">만종</span><span class="site-subnav__desc">도트 액션 RPG · 소개</span></span>
+      </a></li>
       <li><a class="site-subnav__link" href="trackon.html">
         <img class="site-subnav__icon" src="img/icon-trackon.webp" width="40" height="40" alt="" loading="lazy" decoding="async">
         <span class="site-subnav__text"><span class="site-subnav__name">트랙온</span><span class="site-subnav__desc">업무용 웹 서비스 · 소개와 요금</span></span>
@@ -74,7 +79,23 @@
   </nav>
 </header>
 
-<main id="main" tabindex="-1" class="doc-page">
+<main id="main" tabindex="-1">
+  <section class="tk-top" aria-labelledby="tk-title">
+    <div class="container">
+      <nav class="crumbs" aria-label="현재 위치"><ol><li><a href="index.html">홈</a></li><li><span aria-current="page">트랙온</span></li></ol></nav>
+      <div class="tk-top__grid">
+        <div>
+          <img class="app-icon app-icon--xl" src="img/icon-trackon.webp" width="192" height="192" alt="" decoding="async">
+          <h1 id="tk-title" class="tk-top__title">트랙온 <small>TrackOn</small></h1>
+          <p class="tk-top__lead">납품·프로젝트 현황부터 일정, 재무까지 회사 업무를 한곳에서 관리하는 구독형 웹 서비스입니다. 회사 단위로 가입하고, 직원은 회사의 직원용 키로 들어와 같은 화면을 함께 봅니다. Google 계정이나 이메일로 가입해 바로 시작할 수 있고, 처음 14일은 무료로 체험합니다.</p>
+          <div class="tk-top__actions"><a class="btn btn--primary" href="https://trackon.onlyonetech.co.kr/" target="_blank" rel="noopener">트랙온 시작하기</a><a class="btn btn--ghost" href="#s3">요금 보기</a></div>
+          <p class="tk-top__meta"><span class="doc__meta-item">적용 서비스: 트랙온(TrackOn)</span> <span class="doc__meta-item">문의: <a href="mailto:onlyonetech@nate.com">onlyonetech@nate.com</a></span></p>
+        </div>
+        <figure><a class="win" href="img/trackon-list-lg.webp" target="_blank" rel="noopener"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/trackon-list.webp" srcset="img/trackon-list.webp 800w, img/trackon-list-lg.webp 1280w" sizes="(min-width: 60em) 44rem, 92vw" width="800" height="500" decoding="async" alt="트랙온 납품 현황 화면. 위에 전체 발주 10, 진행 중 7, 납품 임박 2, 납품 지연 1 같은 요약 카드가 있고, 그 아래에 납품 지연·임박 알림과 프로젝트 표가 보입니다."></a><figcaption>납품 현황</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <div class="doc-page tk-page">
   <div class="container doc-layout">
     <aside class="doc-toc">
       <nav aria-label="목차">
@@ -92,14 +113,7 @@
     </aside>
 
     <article class="doc">
-      <nav class="crumbs" aria-label="현재 위치"><ol><li><a href="index.html">홈</a></li><li><span aria-current="page">트랙온</span></li></ol></nav>
-
       <header class="doc__header">
-        <div class="doc__id">
-          <img class="app-icon app-icon--md" src="img/icon-trackon.webp" width="192" height="192" alt="" decoding="async">
-          <h1 class="doc__title">트랙온 (TrackOn)</h1>
-        </div>
-        <p class="doc__meta"><span class="doc__meta-item">적용 서비스: 트랙온(TrackOn)</span> <span class="doc__meta-item">문의: <a href="mailto:onlyonetech@nate.com">onlyonetech@nate.com</a></span></p>
         <nav class="doc-toc-m" aria-label="섹션 바로가기">
           <details class="doc-toc-m__box">
             <summary class="doc-toc-m__summary"><span class="doc-toc-m__label">목차</span><span class="doc-toc-m__count">7개 항목</span></summary>
@@ -116,14 +130,11 @@
         </nav>
       </header>
 
-      <p class="doc__intro">납품·프로젝트 현황부터 일정, 재무까지 회사 업무를 한곳에서 관리하는 구독형 웹 서비스입니다. 회사 단위로 가입하고, 직원은 회사의 직원용 키로 들어와 같은 화면을 함께 봅니다. Google 계정이나 이메일로 가입해 바로 시작할 수 있고, 처음 14일은 무료로 체험합니다.</p>
-      <p style="margin-top:var(--space-5);display:flex;flex-wrap:wrap;gap:var(--space-3)"><a class="btn btn--primary" href="https://trackon.onlyonetech.co.kr/" target="_blank" rel="noopener">트랙온 시작하기</a><a class="btn btn--ghost" href="#s3">요금 보기</a></p>
 
       <section class="doc-section doc-shots" aria-labelledby="shots">
         <h2 id="shots">사용 화면</h2>
         <p>화면에 보이는 회사명과 금액은 예시입니다. 그림을 누르면 새 창에서 크게 볼 수 있습니다.</p>
         <ul class="doc-shots__grid" role="list">
-          <li><figure><a class="win" href="img/trackon-list-lg.webp" target="_blank" rel="noopener"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/trackon-list.webp" srcset="img/trackon-list.webp 800w, img/trackon-list-lg.webp 1280w" sizes="(min-width: 40em) 680px, 92vw" width="800" height="500" loading="lazy" decoding="async" alt="트랙온 납품 현황 화면. 위에 전체 발주 10, 진행 중 7, 납품 임박 2, 납품 지연 1 같은 요약 카드가 있고, 그 아래에 납품 지연·임박 알림과 프로젝트 표가 보입니다."></a><figcaption>납품 현황</figcaption></figure></li>
           <li><figure><a class="win" href="img/trackon-table-lg.webp" target="_blank" rel="noopener"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/trackon-table.webp" srcset="img/trackon-table.webp 800w, img/trackon-table-lg.webp 1280w" sizes="(min-width: 40em) 360px, 92vw" width="800" height="500" loading="lazy" decoding="async" alt="트랙온 프로젝트 목록 화면. 담당자, 업체명, 프로젝트명, 진행 상태, 발주일, 납품예정일, 남은 날짜, 금액이 한 표에 줄마다 나옵니다."></a><figcaption>프로젝트 목록</figcaption></figure></li>
           <li><figure><a class="win" href="img/trackon-dashboard-lg.webp" target="_blank" rel="noopener"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/trackon-dashboard.webp" srcset="img/trackon-dashboard.webp 800w, img/trackon-dashboard-lg.webp 1280w" sizes="(min-width: 40em) 360px, 92vw" width="800" height="500" loading="lazy" decoding="async" alt="트랙온 대시보드 화면. 진행 중 발주, 이번 달 납품 예정, 납기 지연, 결제 대기 금액, 올해 수주 금액 카드와 납기 임박·지연 목록, 이번 주 일정이 보입니다."></a><figcaption>대시보드</figcaption></figure></li>
           <li><figure><a class="win" href="img/trackon-schedule-lg.webp" target="_blank" rel="noopener"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/trackon-schedule.webp" srcset="img/trackon-schedule.webp 800w, img/trackon-schedule-lg.webp 1280w" sizes="(min-width: 40em) 360px, 92vw" width="800" height="500" loading="lazy" decoding="async" alt="트랙온 일정 관리 화면. 한 달 달력에 회의, 출장, 납품, 검교정 일정과 납품예정일이 색으로 구분되어 있습니다."></a><figcaption>일정 관리</figcaption></figure></li>
@@ -192,6 +203,7 @@
       </nav>
     </article>
   </div>
+  </div>
 </main>
 <footer class="site-footer">
   <div class="container">
@@ -214,6 +226,7 @@
             <li><a href="ohneul-guide.html">오늘뭐하개 사용방법</a></li>
             <li><a href="workout-guide.html">운동 플래너 사용방법</a></li>
             <li><a href="startup-intro.html">결재 게임 소개</a></li>
+            <li><a href="manjong.html">만종 소개</a></li>
           </ul>
           <ul>
             <li><a href="privacy.html">개인정보처리방침</a></li>
