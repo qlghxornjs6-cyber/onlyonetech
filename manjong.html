@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>만종 게임 소개 - OnlyOneTech</title>
-<meta name="description" content="묻어 주지 않으면 죽은 사람이 다시 일어나는 나라에서 장의사가 되어 그들을 재우러 다니는 도트 액션 RPG, 만종. 설치 없이 PC 웹 브라우저에서 바로 플레이할 수 있습니다.">
+<meta name="description" content="묻어 주지 않으면 죽은 사람이 다시 일어나는 나라에서 장의사가 되어 그들을 재우러 다니는 도트 액션 RPG, 만종. 설치 없이 PC와 휴대폰 웹 브라우저에서 바로 플레이할 수 있습니다.">
 <!-- canonical / og:url: 공개 주소가 확정되고 소유자가 확인한 뒤에 추가하세요 (확인 전에는 주소를 적지 않음) -->
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#09090c">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="OnlyOneTech">
 <meta property="og:title" content="만종: 재가 내리는 나라">
-<meta property="og:description" content="PC 웹 브라우저에서 바로 하는 도트 액션 RPG">
+<meta property="og:description" content="PC와 휴대폰 웹 브라우저에서 바로 하는 도트 액션 RPG">
 <!-- og:image / JSON-LD logo: 소유자가 직접 준비한 1200x630 PNG가 생기면 og:image 메타와 JSON-LD "logo"를 추가하세요 (지금은 추가하지 않음) -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232456d8'/%3E%3Cpath d='M10.5 12.5 15.5 9.5v13.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='21.5' cy='22.5' r='2.4' fill='%23f5b23c'/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem('oot-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -22,7 +22,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="style.css?v=20261224">
 <link rel="stylesheet" href="front.css?v=20261224">
-<link rel="stylesheet" href="manjong.css?v=20261224">
+<link rel="stylesheet" href="manjong.css?v=20261225">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -86,17 +86,17 @@
 
   <section class="fp-street fp-room fp-room--vesper mj-top" aria-labelledby="mj-title">
     <div class="fp-film">
-      <video class="fp-film__reel" data-reel autoplay muted loop playsinline preload="auto" width="1280" height="720" poster="img/manjong/poster.jpg" aria-hidden="true" tabindex="-1"><source src="media/manjong.mp4" type="video/mp4"></video>
+      <video class="fp-film__reel" data-reel autoplay muted loop playsinline preload="auto" width="1280" height="720" poster="img/manjong/poster.jpg?v=20261225" aria-hidden="true" tabindex="-1"><source src="media/manjong.mp4?v=20261225" type="video/mp4"></video>
       <div class="fp-film__shade" aria-hidden="true"></div>
       <div class="fp-room__inner">
         <h1 id="mj-title"><img class="fp-film__name" src="img/manjong/title.png" width="170" height="72" alt="만종" decoding="async"></h1>
         <p class="fp-film__sub">재가 내리는 나라 <small>도트 액션 RPG · 웹 게임</small></p>
-        <p class="fp-room__desc">묻어 주지 않으면 죽은 사람이 다시 일어나는 나라에서, 장의사가 되어 그들을 재우러 다니는 이야기입니다. 3장으로 된 이야기를 결말까지 할 수 있습니다.</p>
+        <p class="fp-room__desc">묻어 주지 않으면 죽은 사람이 다시 일어나는 나라에서, 장의사가 되어 그들을 재우러 다니는 이야기예요. 3장짜리 이야기를 결말까지 할 수 있어요.</p>
         <div class="fp-room__actions">
           <a class="fp-btn" href="play/manjong/">플레이하기<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="fp-btn fp-btn--quiet" href="#keys">조작 보기</a>
         </div>
-        <p class="fp-room__foot">PC 키보드나 게임패드로 합니다. 휴대폰에서는 할 수 없습니다.</p>
+        <p class="fp-room__foot">PC에서는 키보드나 게임패드로, 휴대폰에서는 화면에 나오는 버튼으로 해요. 휴대폰은 옆으로 눕혀 주세요.</p>
       </div>
       <button type="button" class="fp-film__stop" data-reel-stop data-on="false" aria-label="영상 재생" hidden>
         <svg class="is-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
@@ -108,10 +108,10 @@
   <section id="story" class="fp-room fp-room--vesper mj-part" aria-labelledby="mj-story">
     <div class="fp-room__inner">
       <div class="mj-tale">
-        <h2 id="mj-story" class="mj-h">왕이 종을 못 치게 했다</h2>
+        <h2 id="mj-story" class="mj-h">왕이 종을 못 치게 했어요</h2>
         <div class="mj-tale__text">
-          <p>해가 지면 왕도에서 종을 쳤습니다. 그 소리가 들리면 죽은 사람들도 자리에 누웠습니다. 그런데 어느 날 저녁 왕이 종을 못 치게 했고, 그날 밤 묻힌 사람들이 도로 일어났습니다. 다들 자기 집 쪽으로 걸어갔습니다.</p>
-          <p>그러고 서른 해가 지났습니다. 겨울도 아닌데 재가 내리고, 장례를 치러 주던 장의단 일곱 명도 하나둘 보이지 않게 됐습니다. 그중 한 사람이 관에서 눈을 뜨면서 이야기가 시작됩니다.</p>
+          <p>예전에는 해가 지면 왕도에서 종을 쳤어요. 그 소리가 들리면 죽은 사람들도 자리에 누웠고요. 그런데 어느 날 저녁 왕이 종을 못 치게 했고, 그날 밤에 묻힌 사람들이 도로 일어났어요. 다들 자기 집 쪽으로 걸어갔죠.</p>
+          <p>그러고 서른 해가 지났어요. 겨울도 아닌데 재가 내리고, 장례를 치러 주던 장의단 일곱 명도 하나둘 안 보이게 됐어요. 그중 한 사람이 관에서 눈을 떠요. 이야기는 거기서부터예요.</p>
         </div>
       </div>
       <figure class="mj-still">
@@ -124,14 +124,14 @@
   <section id="rest" class="fp-room fp-room--vesper mj-part" aria-labelledby="mj-rest">
     <div class="fp-room__inner">
       <figure class="mj-still">
-        <img src="img/manjong/rest.webp" width="1280" height="720" loading="lazy" decoding="async" alt="전사가 종을 울리자 발치에 쓰러진 시체들에서 푸른 넋 세 줄기가 하늘로 올라가는 장면.">
-        <figcaption>종을 울리면 쓰러진 이들의 넋이 떠난다</figcaption>
+        <img src="img/manjong/rest.webp?v=20261225" width="1280" height="720" loading="lazy" decoding="async" alt="전사가 종을 울리자 발치에 쓰러진 시체들에서 푸른 넋 세 줄기가 하늘로 올라가는 장면.">
+        <figcaption>종을 울리면 쓰러진 사람들의 넋이 떠나요</figcaption>
       </figure>
       <div class="mj-tale">
-        <h2 id="mj-rest" class="mj-h">쓰러뜨리고, 재웁니다</h2>
+        <h2 id="mj-rest" class="mj-h">쓰러뜨린 다음엔 재워 줘야 해요</h2>
         <div class="mj-tale__text">
-          <p>쓰러진 적은 사라지지 않고 시체로 남습니다. 6초 안에 종을 울려 재우지 않으면 더 강해져서 다시 일어납니다. 바로 재울지, 일부러 키워서 더 큰 경험치를 노릴지는 싸울 때마다 직접 고릅니다.</p>
-          <p>쓰러뜨리면 전투 레벨이 오르고, 재우면 직업 레벨이 오릅니다. 많이 재운 사냥터는 점점 조용해지고 풍경과 음악이 달라집니다.</p>
+          <p>쓰러진 적은 사라지지 않고 시체로 남아요. 6초 안에 종을 울려서 재우지 않으면 더 세져서 다시 일어나고요. 바로 재워도 되고, 일부러 키웠다가 경험치를 더 받아도 돼요.</p>
+          <p>쓰러뜨리면 전투 레벨이 오르고, 재우면 직업 레벨이 올라요. 많이 재운 사냥터는 점점 조용해지는데, 그러면 풍경도 음악도 달라져요.</p>
         </div>
       </div>
     </div>
@@ -140,14 +140,14 @@
   <section id="capital" class="fp-room fp-room--vesper mj-part" aria-labelledby="mj-capital">
     <div class="fp-room__inner">
       <div class="mj-tale">
-        <h2 id="mj-capital" class="mj-h">왕도의 잔치는 끝나지 않았습니다</h2>
+        <h2 id="mj-capital" class="mj-h">왕도의 잔치는 아직 안 끝났어요</h2>
         <div class="mj-tale__text">
-          <p>왕도는 공주의 생일잔치를 하던 날에서 멈췄습니다. 서른 해가 지났는데 장식은 그대로 걸려 있고, 무도회장 사람들은 아직도 춤을 춥니다. 장터에는 그날 만나기로 한 사람을 여태 기다리는 이들이 있습니다.</p>
-          <p>기다리는 사람들과는 싸우지 않습니다. 누구를 기다리는지 물어보고, 찾아 주고, 종을 울려 재웁니다. 이야기는 종탑 꼭대기에서 끝나고, 결말은 두 가지입니다.</p>
+          <p>왕도는 공주의 생일잔치를 하던 날에서 멈췄어요. 서른 해가 지났는데 장식은 그대로 걸려 있고, 무도회장 사람들은 아직도 춤을 춰요. 장터에는 그날 만나기로 한 사람을 여태 기다리는 이들도 있어요.</p>
+          <p>기다리는 사람들하고는 싸우지 않아요. 누구를 기다리는지 물어보고, 찾아 주고, 종을 울려서 재워 줘요. 이야기는 종탑 꼭대기에서 끝나고, 결말은 두 가지예요.</p>
         </div>
       </div>
       <figure class="mj-still">
-        <img src="img/manjong/ball.webp" width="1280" height="720" loading="lazy" decoding="async" alt="왕도의 무도회장. 촛불 샹들리에 아래에서 사람들이 춤추는 모습 그대로 서 있고, 빈 왕좌 앞에서 소환술사가 푸른 혼 넷을 불러냈습니다.">
+        <img src="img/manjong/ball.webp?v=20261225" width="1280" height="720" loading="lazy" decoding="async" alt="왕도의 무도회장. 촛불 샹들리에 아래에서 사람들이 춤추는 모습 그대로 서 있고, 빈 왕좌 앞에서 소환술사가 푸른 혼 넷을 불러냈습니다.">
         <figcaption>3장 ‘끝나지 않는 무도회’</figcaption>
       </figure>
     </div>
@@ -167,64 +167,64 @@
           <ul class="hm-gal__track" role="list">
               <li class="hm-shot">
                 <figure>
-                  <img src="img/manjong/ult-warrior.webp" width="1280" height="720" loading="lazy" decoding="async" alt="전사의 궁극기 종추 낙하. 종탑의 거대한 종추가 떨어져 불길이 겹겹이 번지는 장면입니다.">
+                  <img src="img/manjong/ult-warrior.webp?v=20261225" width="1280" height="720" loading="lazy" decoding="async" alt="전사의 궁극기 종추 낙하. 종탑의 거대한 종추가 떨어져 불길이 겹겹이 번지는 장면입니다.">
                   <figcaption>
                     <span class="mj-who" style="--who:url(img/manjong/idle_warrior.png)" aria-hidden="true"></span>
-                    <span class="mj-cls"><strong>전사</strong> <span>관지기</span><span class="mj-cls__desc">대검으로 관을 지키던 이. 느리고 무겁지만, 맞으면서도 앞으로 나아갑니다. 궁극기는 ‘종추 낙하’입니다.</span></span>
+                    <span class="mj-cls"><strong>전사</strong> <span>관지기</span><span class="mj-cls__desc">대검 들고 관을 지키던 사람이에요. 느리고 무거운데, 맞으면서도 앞으로 가요. 궁극기는 ‘종추 낙하’예요.</span></span>
                   </figcaption>
                 </figure>
               </li>
               <li class="hm-shot">
                 <figure>
-                  <img src="img/manjong/ult-mage.webp" width="1280" height="720" loading="lazy" decoding="async" alt="마법사의 궁극기 일식. 검은 해가 떠올라 보랏빛 햇살이 적들에게 내리꽂히는 장면입니다.">
+                  <img src="img/manjong/ult-mage.webp?v=20261225" width="1280" height="720" loading="lazy" decoding="async" alt="마법사의 궁극기 일식. 검은 해가 떠올라 보랏빛 햇살이 적들에게 내리꽂히는 장면입니다.">
                   <figcaption>
                     <span class="mj-who" style="--who:url(img/manjong/idle_mage.png)" aria-hidden="true"></span>
-                    <span class="mj-cls"><strong>마법사</strong> <span>재의 학자</span><span class="mj-cls__desc">재로 적을 한자리에 붙들어 두고, 겹쳐 둔 잔향을 한꺼번에 터뜨립니다. 궁극기는 ‘일식’입니다.</span></span>
+                    <span class="mj-cls"><strong>마법사</strong> <span>재의 학자</span><span class="mj-cls__desc">재로 적을 한자리에 붙들어 두고, 쌓아 둔 잔향을 한꺼번에 터뜨려요. 궁극기는 ‘일식’이에요.</span></span>
                   </figcaption>
                 </figure>
               </li>
               <li class="hm-shot">
                 <figure>
-                  <img src="img/manjong/ult-rogue.webp" width="1280" height="720" loading="lazy" decoding="async" alt="도적의 궁극기 백 번의 칼집. 칼자국이 붉은 부채처럼 화면 가득 펼쳐진 장면입니다.">
+                  <img src="img/manjong/ult-rogue.webp?v=20261225" width="1280" height="720" loading="lazy" decoding="async" alt="도적의 궁극기 백 번의 칼집. 칼자국이 붉은 부채처럼 화면 가득 펼쳐진 장면입니다.">
                   <figcaption>
                     <span class="mj-who" style="--who:url(img/manjong/idle_rogue.png)" aria-hidden="true"></span>
-                    <span class="mj-cls"><strong>도적</strong> <span>도굴꾼</span><span class="mj-cls__desc">등 뒤로 파고들어 상처를 쌓고, 한 번에 값을 치르게 합니다. 궁극기는 ‘백 번의 칼집’입니다.</span></span>
+                    <span class="mj-cls"><strong>도적</strong> <span>도굴꾼</span><span class="mj-cls__desc">등 뒤로 파고들어 상처를 쌓았다가 한 번에 터뜨려요. 궁극기는 ‘백 번의 칼집’이에요.</span></span>
                   </figcaption>
                 </figure>
               </li>
               <li class="hm-shot">
                 <figure>
-                  <img src="img/manjong/ult-archer.webp" width="1280" height="720" loading="lazy" decoding="async" alt="궁수의 궁극기 까마귀 떼. 화면이 흑백 판화로 바뀌고 까마귀 떼가 적들 위로 쏟아지는 장면입니다.">
+                  <img src="img/manjong/ult-archer.webp?v=20261225" width="1280" height="720" loading="lazy" decoding="async" alt="궁수의 궁극기 까마귀 떼. 화면이 흑백 판화로 바뀌고 까마귀 떼가 적들 위로 쏟아지는 장면입니다.">
                   <figcaption>
                     <span class="mj-who" style="--who:url(img/manjong/idle_archer.png)" aria-hidden="true"></span>
-                    <span class="mj-cls"><strong>궁수</strong> <span>까마귀 사냥꾼</span><span class="mj-cls__desc">거리를 지키며 숨을 모아, 줄지어 선 것들을 꿰뚫습니다. 궁극기는 ‘까마귀 떼’입니다.</span></span>
+                    <span class="mj-cls"><strong>궁수</strong> <span>까마귀 사냥꾼</span><span class="mj-cls__desc">멀찍이 서서 숨을 고르고, 줄지어 선 적을 한 번에 꿰뚫어요. 궁극기는 ‘까마귀 떼’예요.</span></span>
                   </figcaption>
                 </figure>
               </li>
               <li class="hm-shot">
                 <figure>
-                  <img src="img/manjong/ult-gunner.webp" width="1280" height="720" loading="lazy" decoding="async" alt="거너의 궁극기 스물한 발의 조포. 물에 잠긴 골목 위에서 조포가 국화 모양으로 터지는 장면입니다.">
+                  <img src="img/manjong/ult-gunner.webp?v=20261225" width="1280" height="720" loading="lazy" decoding="async" alt="거너의 궁극기 스물한 발의 조포. 물에 잠긴 골목 위에서 조포가 국화 모양으로 터지는 장면입니다.">
                   <figcaption>
                     <span class="mj-who" style="--who:url(img/manjong/idle_gunner.png)" aria-hidden="true"></span>
-                    <span class="mj-cls"><strong>거너</strong> <span>조포수</span><span class="mj-cls__desc">여덟 발을 쏟아 내고, 장전 박자를 맞춰 다음 한 발을 벼립니다. 궁극기는 ‘스물한 발의 조포’입니다.</span></span>
+                    <span class="mj-cls"><strong>거너</strong> <span>조포수</span><span class="mj-cls__desc">여덟 발을 쏟아붓고, 장전 박자를 딱 맞추면 다음 발이 더 세져요. 궁극기는 ‘스물한 발의 조포’예요.</span></span>
                   </figcaption>
                 </figure>
               </li>
               <li class="hm-shot">
                 <figure>
-                  <img src="img/manjong/ult-summoner.webp" width="1280" height="720" loading="lazy" decoding="async" alt="소환술사의 궁극기 합창. 푸른 혼들이 팔을 벌리고 노래해 적들을 뒤덮는 장면입니다.">
+                  <img src="img/manjong/ult-summoner.webp?v=20261225" width="1280" height="720" loading="lazy" decoding="async" alt="소환술사의 궁극기 합창. 푸른 혼들이 팔을 벌리고 노래해 적들을 뒤덮는 장면입니다.">
                   <figcaption>
                     <span class="mj-who" style="--who:url(img/manjong/idle_summoner.png)" aria-hidden="true"></span>
-                    <span class="mj-cls"><strong>소환술사</strong> <span>영매</span><span class="mj-cls__desc">재울수록 곁을 지키는 혼이 늘고, 떠난 이들에게 한 번 더 부탁합니다. 궁극기는 ‘합창’입니다.</span></span>
+                    <span class="mj-cls"><strong>소환술사</strong> <span>영매</span><span class="mj-cls__desc">재울수록 곁에서 싸워 주는 혼이 늘어요. 떠난 사람들한테 한 번 더 부탁하는 거죠. 궁극기는 ‘합창’이에요.</span></span>
                   </figcaption>
                 </figure>
               </li>
               <li class="hm-shot">
                 <figure>
-                  <img src="img/manjong/ult-elementalist.webp" width="1280" height="720" loading="lazy" decoding="async" alt="정령술사의 궁극기 사계의 붕괴. 성당 복도에 거대한 얼음 기둥이 솟아 적들을 가둔 장면입니다.">
+                  <img src="img/manjong/ult-elementalist.webp?v=20261225" width="1280" height="720" loading="lazy" decoding="async" alt="정령술사의 궁극기 사계의 붕괴. 성당 복도에 거대한 얼음 기둥이 솟아 적들을 가둔 장면입니다.">
                   <figcaption>
                     <span class="mj-who" style="--who:url(img/manjong/idle_elementalist.png)" aria-hidden="true"></span>
-                    <span class="mj-cls"><strong>정령술사</strong> <span>사계지기</span><span class="mj-cls__desc">움직이며 네 계절을 이어 붙여, 서로 다른 둘이 만나는 자리를 무너뜨립니다. 궁극기는 ‘사계의 붕괴’입니다.</span></span>
+                    <span class="mj-cls"><strong>정령술사</strong> <span>사계지기</span><span class="mj-cls__desc">네 계절을 번갈아 써요. 서로 다른 두 계절이 만나면 그 자리가 무너져요. 궁극기는 ‘사계의 붕괴’예요.</span></span>
                   </figcaption>
                 </figure>
               </li>
@@ -238,30 +238,37 @@
     <div class="fp-room__inner mj-two">
       <div>
         <h2 id="mj-keys" class="mj-h">조작</h2>
-        <p class="fp-room__desc">키는 설정에서 모두 바꿀 수 있습니다. 게임패드를 꽂으면 바로 인식합니다.</p>
+        <p class="fp-room__desc">키는 설정에서 다 바꿀 수 있어요. 게임패드는 꽂으면 바로 돼요.</p>
         <dl class="mj-keys">
           <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>걷기</dd></div>
           <div><dt><kbd>↑</kbd></dt><dd>사다리 오르기, 문 들어가기</dd></div>
           <div><dt><kbd>↓</kbd></dt><dd>사다리 내려가기</dd></div>
-          <div><dt><kbd>Space</kbd></dt><dd>점프. 공중에서 한 번 더</dd></div>
+          <div><dt><kbd>Space</kbd></dt><dd>점프. 공중에서 한 번 더 돼요</dd></div>
           <div><dt><kbd>Shift</kbd></dt><dd>회피</dd></div>
-          <div><dt><kbd>A</kbd></dt><dd>기본 공격. 누르고 있으면 이어집니다</dd></div>
-          <div><dt><kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd></dt><dd>기술</dd></div>
+          <div><dt><kbd>A</kbd></dt><dd>기본 공격. 꾹 누르면 이어져요</dd></div>
+          <div><dt><kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd></dt><dd>스킬</dd></div>
           <div><dt><kbd>Q</kbd></dt><dd>궁극기</dd></div>
           <div><dt><kbd>E</kbd></dt><dd>종 울리기, 말 걸기</dd></div>
           <div><dt><kbd>1</kbd> <kbd>2</kbd></dt><dd>물약</dd></div>
-          <div><dt><kbd>I</kbd> <kbd>K</kbd> <kbd>C</kbd> <kbd>M</kbd></dt><dd>가방, 기술, 능력치, 지도</dd></div>
+          <div><dt><kbd>I</kbd> <kbd>K</kbd> <kbd>C</kbd> <kbd>M</kbd></dt><dd>가방, 스킬, 능력치, 지도</dd></div>
           <div><dt><kbd>Esc</kbd></dt><dd>메뉴와 설정</dd></div>
+        </dl>
+        <h3 class="mj-h mj-h--sub">휴대폰에서는</h3>
+        <dl class="mj-keys">
+          <div><dt>왼쪽 아래</dt><dd>방향 패드. 엄지를 올리고 밀면 걸어가요</dd></div>
+          <div><dt>오른쪽 아래</dt><dd>공격, 점프, 대시, 종, 물약 버튼</dd></div>
+          <div><dt>아래 가운데</dt><dd>스킬 칸. 누르면 바로 쓰고, 꾹 누르면 설명이 나와요</dd></div>
+          <div><dt>오른쪽 위</dt><dd>지도, 가방, 설정</dd></div>
         </dl>
       </div>
       <div>
         <h2 class="mj-h">시작하기 전에</h2>
         <ul class="mj-notes" role="list">
-          <li><strong>PC 웹 브라우저</strong>크롬이나 엣지 같은 최신 브라우저에서 열립니다. 설치와 가입은 없습니다.</li>
-          <li><strong>저장</strong>저절로 저장되며, 기록은 지금 쓰는 브라우저 안에만 남습니다. 방문 기록과 사이트 데이터를 지우면 함께 지워집니다.</li>
-          <li><strong>번쩍이는 화면</strong>기술을 쓸 때 화면이 번쩍이고 흔들립니다. 설정에서 번쩍임을 줄이고 흔들림을 끌 수 있습니다.</li>
-          <li><strong>소리</strong>소리를 켜고 하는 편이 좋습니다. 음악과 효과음의 크기는 따로 조절합니다.</li>
-          <li><strong>분량</strong>1장부터 3장까지 처음 하면 서너 시간쯤 걸립니다. 결말은 두 가지입니다. 이야기에는 죽음과 장례가 나옵니다.</li>
+          <li><strong>PC와 휴대폰</strong>크롬이나 엣지, 사파리 같은 최신 브라우저에서 열려요. 설치도 가입도 없어요. 휴대폰은 옆으로 눕혀서 하고, 홈 화면에 추가해 두면 주소창 없이 화면을 꽉 채워요.</li>
+          <li><strong>저장</strong>알아서 저장돼요. 기록은 지금 쓰는 브라우저 안에만 남아서, PC에서 하던 걸 휴대폰에서 이어 할 수는 없어요. 사이트 데이터를 지우면 같이 지워지고요.</li>
+          <li><strong>번쩍이는 화면</strong>스킬을 쓰면 화면이 번쩍이고 흔들려요. 설정에서 번쩍임을 줄이고 흔들림을 끌 수 있어요.</li>
+          <li><strong>소리</strong>소리를 켜고 하는 게 좋아요. 음악과 효과음 크기는 따로 맞출 수 있어요.</li>
+          <li><strong>분량</strong>1장부터 3장까지 처음 하면 서너 시간쯤 걸려요. 이야기에 죽음과 장례가 나와요.</li>
         </ul>
         <p class="fp-room__foot"><a href="play/manjong/licenses.txt">글꼴과 이펙트 라이선스</a><a href="index.html#contact">문의</a></p>
       </div>
@@ -271,7 +278,7 @@
   <section class="fp-room fp-room--vesper mj-last" aria-labelledby="mj-last">
     <img class="mj-last__pic" src="img/manjong/cecilia.webp" width="1280" height="460" loading="lazy" decoding="async" alt="2장의 끝에서 만나는 성가대장 세실리아. 파이프오르간 앞에서 물기둥이 솟고, 궁수가 활을 겨누고 있습니다.">
     <div class="fp-room__inner">
-      <h2 id="mj-last" class="mj-h">이제 일어날 시간입니다</h2>
+      <h2 id="mj-last" class="mj-h">이제 일어날 시간이에요</h2>
       <a class="fp-btn" href="play/manjong/">플레이하기<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </section>
