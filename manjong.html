@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="style.css?v=20261224">
-<link rel="stylesheet" href="front.css?v=20261224">
+<link rel="stylesheet" href="front.css?v=20261225">
 <link rel="stylesheet" href="manjong.css?v=20261225">
 </head>
 <body>
@@ -90,7 +90,7 @@
       <div class="fp-film__shade" aria-hidden="true"></div>
       <div class="fp-room__inner">
         <h1 id="mj-title"><img class="fp-film__name" src="img/manjong/title.png" width="170" height="72" alt="만종" decoding="async"></h1>
-        <p class="fp-film__sub">재가 내리는 나라 <small>도트 액션 RPG · 웹 게임</small></p>
+        <p class="fp-film__sub"><img src="img/manjong/sub.png" width="176" height="26" alt="재가 내리는 나라" decoding="async"> <small>도트 액션 RPG · 웹 게임</small></p>
         <p class="fp-room__desc">묻어 주지 않으면 죽은 사람이 다시 일어나는 나라에서, 장의사가 되어 그들을 재우러 다니는 이야기예요. 3장짜리 이야기를 결말까지 할 수 있어요.</p>
         <div class="fp-room__actions">
           <a class="fp-btn" href="play/manjong/">플레이하기<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -132,6 +132,7 @@
         <div class="mj-tale__text">
           <p>쓰러진 적은 사라지지 않고 시체로 남아요. 6초 안에 종을 울려서 재우지 않으면 더 세져서 다시 일어나고요. 바로 재워도 되고, 일부러 키웠다가 경험치를 더 받아도 돼요.</p>
           <p>쓰러뜨리면 전투 레벨이 오르고, 재우면 직업 레벨이 올라요. 많이 재운 사냥터는 점점 조용해지는데, 그러면 풍경도 음악도 달라져요.</p>
+          <p>보스하고 싸울 때도 종이 필요해요. 1장 보스 오르켄은 시체를 먹고 체력을 채우는데, 먹기 전에 재워 버리면 그로기에 빠져요. 그때 몰아서 때리면 돼요. 문 앞에 권장 레벨이 적혀 있으니까 들어가기 전에 한번 보고요.</p>
         </div>
       </div>
     </div>
@@ -150,6 +151,22 @@
         <img src="img/manjong/ball.webp?v=20261225" width="1280" height="720" loading="lazy" decoding="async" alt="왕도의 무도회장. 촛불 샹들리에 아래에서 사람들이 춤추는 모습 그대로 서 있고, 빈 왕좌 앞에서 소환술사가 푸른 혼 넷을 불러냈습니다.">
         <figcaption>3장 ‘끝나지 않는 무도회’</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section id="skills" class="fp-room fp-room--vesper mj-part" aria-labelledby="mj-skills">
+    <div class="fp-room__inner">
+      <figure class="mj-still">
+        <img src="img/manjong/row.webp" width="1280" height="720" loading="lazy" decoding="async" alt="운구로에서 궁수가 뒤로 물러서며 보름달 앞에서 화살을 쏜다. 화살이 지나간 자리에 달이 차례로 뜨고, 머리 위에 2연계라고 적혀 있다">
+        <figcaption>궁수의 연계 ‘물러나며 만월’. 뒤로 물러섰다가 바로 쏘면 화살이 이렇게 나가요.</figcaption>
+      </figure>
+      <div class="mj-tale">
+        <h2 id="mj-skills" class="mj-h">스킬은 이어 쓸수록 세져요</h2>
+        <div class="mj-tale__text">
+          <p>스킬은 레벨이 오르면서 하나씩 생겨요. 하나 맞히고 바로 다른 걸 쓰면 더 세지고, 서로 잘 맞는 두 개를 이으면 이펙트까지 달라져요. 그런 짝이 직업마다 네 개씩 있어요.</p>
+          <p>적마다 약한 구석도 달라요. 불에 약한 놈이 있고 벼락에 약한 놈이 있어서, 맞는 스킬로 때리면 더 아파해요. 어디로 갈지 모르겠으면 머리 위에 뜨는 화살표를 따라가면 돼요.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -265,7 +282,7 @@
         <h2 class="mj-h">시작하기 전에</h2>
         <ul class="mj-notes" role="list">
           <li><strong>PC와 휴대폰</strong>크롬이나 엣지, 사파리 같은 최신 브라우저에서 열려요. 설치도 가입도 없어요. 휴대폰은 옆으로 눕혀서 해요. 아이폰도 갤럭시도 홈 화면에 설치하면 주소창 없이 전체 화면으로 열려요. 아이폰은 설치한 쪽에 저장이 따로 되니, 시작하기 전에 설치하는 게 좋아요.</li>
-          <li><strong>저장</strong>알아서 저장돼요. 기록은 지금 쓰는 브라우저 안에만 남아서, PC에서 하던 걸 휴대폰에서 이어 할 수는 없어요. 사이트 데이터를 지우면 같이 지워지고요.</li>
+          <li><strong>저장</strong>알아서 저장돼요. 직업마다 따로 남으니까, 전사로 하다가 마법사를 해 봐도 전사 이야기는 그대로 있어요. 기록은 지금 쓰는 브라우저 안에만 남아서, PC에서 하던 걸 휴대폰에서 이어 할 수는 없어요. 사이트 데이터를 지우면 같이 지워지고요.</li>
           <li><strong>번쩍이는 화면</strong>스킬을 쓰면 화면이 번쩍이고 흔들려요. 설정에서 번쩍임을 줄이고 흔들림을 끌 수 있어요.</li>
           <li><strong>소리</strong>소리를 켜고 하는 게 좋아요. 음악과 효과음 크기는 따로 맞출 수 있어요.</li>
           <li><strong>분량</strong>1장부터 3장까지 처음 하면 서너 시간쯤 걸려요. 이야기에 죽음과 장례가 나와요.</li>
