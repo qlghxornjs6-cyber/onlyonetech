@@ -274,7 +274,9 @@
 .fp-film__shade { position: absolute; inset: auto 0 0; height: 78%; background: linear-gradient(to top, #09090c 12%, rgb(9 9 12 / 0.78) 42%, transparent); }
 .fp-film .fp-room__inner { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; padding-bottom: clamp(3rem, 6vw, 5rem); }
 .fp-film__name { display: block; width: clamp(255px, 34vw, 510px); height: auto; image-rendering: pixelated; }
-.fp-film__sub { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; margin-top: 1.25rem; font-size: var(--fs-lg); font-weight: var(--fw-medium); }
+.fp-film__sub { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 1.25rem; font-size: var(--fs-lg); font-weight: var(--fw-medium); }
+/* Drawn with the same pixels as the name above it, so both grow together. */
+.fp-film__sub img { display: block; width: clamp(264px, 35.2vw, 528px); height: auto; image-rendering: pixelated; }
 .fp-film__sub small { font-size: var(--fs-base); color: var(--room-soft); }
 .fp-film .fp-room__desc { margin-top: 0.75rem; }
 .fp-film__stop { position: absolute; right: max(var(--pad), env(safe-area-inset-right, 0px)); bottom: clamp(3rem, 6vw, 5rem); display: grid; place-items: center; width: var(--tap); height: var(--tap); border: 1px solid currentColor; border-radius: 8px; background: rgb(9 9 12 / 0.6); color: var(--room-ink); cursor: pointer; }
