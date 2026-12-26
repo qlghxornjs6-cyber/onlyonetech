@@ -19,7 +19,7 @@
   #stage > * { position: absolute; }
   #game { image-rendering: pixelated; outline: none; }
   /* Between the picture and the interface: closes when a map is left, opens in the next one. */
-  #fade { background: #09090c; opacity: 0; pointer-events: none; transition: opacity .3s steps(7); }
+  #fade { display: grid; place-items: center; color: #8a8078; background: #09090c; opacity: 0; pointer-events: none; transition: opacity .3s steps(7); }
   #fade.on { opacity: 1; }
   /* Only measured: how far the notch and the corners of a phone reach in. */
   #glass { inset: 0; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
@@ -37,7 +37,7 @@
   #boot button { margin-top: 18px; padding: 10px 22px; font: 15px sans-serif; color: #ece5d9; background: #1a181d; border: 1px solid #987035; cursor: pointer; }
   #bootbar { width: 100% !important; background: #8a8480 !important; transform: scaleX(0); transform-origin: left; }
 </style>
-  <script type="module" crossorigin src="/play/manjong/bundle/main-Bkyv4ak5.js"></script>
+  <script type="module" crossorigin src="/play/manjong/bundle/main-DYV93dQP.js"></script>
   <link rel="stylesheet" crossorigin href="/play/manjong/bundle/main-DVir_SHM.css">
 </head>
 <body>
