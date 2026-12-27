@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#09090c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,9 +13,10 @@
 <title>만종: 재가 내리는 나라</title>
 <link rel="icon" type="image/png" href="/play/manjong/icon-192.png">
 <style>
+  /* Every finger belongs to the game: nothing scrolls, nothing is enlarged by two fingers or two taps (app/zoom.ts), nothing is marked. Lists in windows scroll for themselves. */
+  html, body, #stage { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: none; }
   html, body { margin: 0; height: 100%; background: #09090c; overflow: hidden; overscroll-behavior: none; }
-  /* Every finger belongs to the game: nothing scrolls, nothing is enlarged by two taps, nothing is marked. Lists in windows allow it for themselves. */
-  #stage { position: fixed; inset: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+  #stage { position: fixed; inset: 0; transform-origin: 0 0; }
   #stage > * { position: absolute; }
   #game { image-rendering: pixelated; outline: none; }
   /* Between the picture and the interface: closes when a map is left, opens in the next one. */
@@ -37,10 +38,15 @@
   #boot button { margin-top: 18px; padding: 10px 22px; font: 15px sans-serif; color: #ece5d9; background: #1a181d; border: 1px solid #987035; cursor: pointer; }
   #bootbar { width: 100% !important; background: #8a8480 !important; transform: scaleX(0); transform-origin: left; }
 </style>
-  <script type="module" crossorigin src="/play/manjong/bundle/main-BNpMFl8c.js"></script>
-  <link rel="stylesheet" crossorigin href="/play/manjong/bundle/main-DGhoRXwJ.css">
+  <script type="module" crossorigin src="/play/manjong/bundle/main-BPiowhG9.js"></script>
+  <link rel="stylesheet" crossorigin href="/play/manjong/bundle/main-DtnMaNAb.css">
 </head>
 <body>
+<script>
+  // Until the game is there nobody answers a finger, and two impatient taps would enlarge the page for good. From then on app/zoom.ts decides.
+  window.early = new AbortController();
+  window.addEventListener("touchstart", (e) => e.preventDefault(), { capture: true, passive: false, signal: window.early.signal });
+</script>
 <div id="stage">
   <canvas id="game"></canvas>
   <div id="fade"></div>
