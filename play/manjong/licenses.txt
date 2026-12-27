@@ -5,7 +5,7 @@
    SIL Open Font License 1.1, full text below.
    Copyright &copy; 2019–2025 Lee Minseo (quiple@quiple.dev)
 
-2. Noto Serif KR (its letters were cut into pixels for the headings: assets/ui/letters.png)
+2. Noto Serif KR (its letters were cut into pixels for the headings; they are part of the program)
    Copyright 2017-2023 Adobe (http://www.adobe.com/).
    SIL Open Font License 1.1, full text below.
 

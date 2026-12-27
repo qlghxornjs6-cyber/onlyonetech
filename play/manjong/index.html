@@ -38,7 +38,7 @@
   #boot button { margin-top: 18px; padding: 10px 22px; font: 15px sans-serif; color: #ece5d9; background: #1a181d; border: 1px solid #987035; cursor: pointer; }
   #bootbar { width: 100% !important; background: #8a8480 !important; transform: scaleX(0); transform-origin: left; }
 </style>
-  <script type="module" crossorigin src="/play/manjong/bundle/main-D4ZNBRqN.js"></script>
+  <script type="module" crossorigin src="/play/manjong/bundle/main-B-wC6Pka.js"></script>
   <link rel="stylesheet" crossorigin href="/play/manjong/bundle/main-DYy5ykvV.css">
 </head>
 <body>
@@ -46,6 +46,15 @@
   // Until the game is there nobody answers a finger, and two impatient taps would enlarge the page for good. From then on app/zoom.ts decides.
   window.early = new AbortController();
   window.addEventListener("touchstart", (e) => e.preventDefault(), { capture: true, passive: false, signal: window.early.signal });
+  // A phone may bring back a page that it has stored, and the program named there is no longer on the server. Asked for once more, the page names the one of today (app/newest.ts).
+  window.addEventListener("error", ({ target }) => {
+    const own = target instanceof HTMLScriptElement && target.getAttribute("src");
+    if (!own) return;
+    let sent = own;
+    try { sent = sessionStorage.getItem("ashen-vesper.sent"); sessionStorage.setItem("ashen-vesper.sent", own); } catch { /* then it is told to him */ }
+    if (sent !== own) location.reload();
+    else document.getElementById("bootsay").textContent = "게임을 다 못 받았어요. 인터넷을 확인하고 새로 고쳐 주세요.";
+  }, { capture: true, signal: window.early.signal });
 </script>
 <div id="stage">
   <canvas id="game"></canvas>
