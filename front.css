@@ -285,7 +285,8 @@
 .fp-seven { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 84rem; margin-inline: auto; padding: 0 var(--pad) clamp(3rem, 6vw, 5rem); list-style: none; }
 .fp-seven li { display: grid; justify-items: center; gap: 0.5rem; text-align: center; font-weight: var(--fw-medium); }
 .fp-seven small { display: block; font-size: var(--fs-sm); font-weight: var(--fw-regular); color: var(--room-soft); }
-.fp-seven__who { width: 192px; max-width: 100%; aspect-ratio: 96 / 84; background: var(--who) 0 0 / 800% 100% no-repeat; image-rendering: pixelated; }
+/* Each cell has 144 x 126 dots, more than its place on the page has in whole steps: scaled softly, as the game does it. */
+.fp-seven__who { width: 192px; max-width: 100%; aspect-ratio: 96 / 84; background: var(--who) 0 0 / 1600% 100% no-repeat; }
 
 /* ---------- 5. Contact ---------- */
 .fp-post { padding-block: clamp(4rem, 2rem + 6vw, 7rem); background: var(--color-bg); }
@@ -338,7 +339,7 @@
 /* ---------- 7. Motion, print ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .fp-sprite, .fp-seven__who { animation: fp-strip calc(var(--n) / var(--fps) * 1s) steps(var(--n), jump-none) infinite; }
-  .fp-seven__who { --n: 8; --fps: 8; }
+  .fp-seven__who { --n: 16; --fps: 16; }
   .fp-sprite--walk { animation: fp-strip calc(var(--n) / var(--fps) * 1s) steps(var(--n), jump-none) infinite, fp-walk var(--time) linear var(--lag) infinite; }
   .fp-cloud { animation: fp-drift var(--time) ease-in-out infinite alternate; }
 }
