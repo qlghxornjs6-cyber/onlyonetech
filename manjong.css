@@ -16,11 +16,11 @@
 .mj .hm-gal { --shot-w: clamp(18rem, 62vw, 56rem); }
 .mj .hm-gal__bar { margin-bottom: 1.5rem; }
 .mj .hm-shot figcaption { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; font-weight: var(--fw-regular); }
-.mj-who { flex: none; width: 96px; aspect-ratio: 96 / 84; background: var(--who) 0 0 / 800% 100% no-repeat; image-rendering: pixelated; }
+.mj-who { flex: none; width: 96px; aspect-ratio: 96 / 84; background: var(--who) 0 0 / 1600% 100% no-repeat; }
 .mj-cls strong { font-size: var(--fs-lg); }
 .mj-cls > span { color: var(--room-soft); }
 .mj-cls .mj-cls__desc { display: block; margin-top: 0.25rem; color: var(--room-ink); }
-@media (prefers-reduced-motion: no-preference) { .mj-who { animation: fp-strip 1s steps(8, jump-none) infinite; } }
+@media (prefers-reduced-motion: no-preference) { .mj-who { animation: fp-strip 1s steps(16, jump-none) infinite; } }
 
 .mj-two { display: grid; gap: 4rem clamp(2rem, 6vw, 6rem); }
 @media (min-width: 60em) { .mj-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
